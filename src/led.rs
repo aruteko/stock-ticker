@@ -15,6 +15,8 @@ const ROWS: usize = 12;
 /// Band height in screen pixels at 100% scale, the same as the search box.
 pub const HEIGHT: usize = 32;
 const GAP: usize = 20;
+/// Wider space between headlines, so one does not run into the next.
+const HEADLINE_GAP: usize = 48;
 /// Width in pixels of each gradient end.
 const FADE: usize = 96;
 
@@ -116,7 +118,9 @@ impl Strip {
             let mut links = Vec::new();
             let mut x = 0i32;
             for entry in entries {
-                runs.push((x, 0, entry.name.clone(), if entry.value.is_some() { ORANGE } else { WHITE }));
+                // Messages without a page are white; quotes and headlines are orange.
+                let notice = entry.value.is_none() && entry.url.is_none();
+                runs.push((x, 0, entry.name.clone(), if notice { WHITE } else { ORANGE }));
                 let mut end = x + measure(&entry.name);
                 if let Some((price, change)) = entry.value {
                     let price = number(price);
@@ -137,7 +141,8 @@ impl Strip {
                 if let Some(url) = &entry.url {
                     links.push((x as usize, end as usize, url.clone()));
                 }
-                x = end + GAP as i32;
+                let headline = entry.value.is_none() && entry.url.is_some();
+                x = end + if headline { HEADLINE_GAP } else { GAP } as i32;
             }
 
             let width = (x.max(1)) as usize;

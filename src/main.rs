@@ -10,6 +10,7 @@ mod autostart;
 mod dialog;
 mod layout;
 mod led;
+mod news;
 mod quotes;
 mod settings;
 mod surface;

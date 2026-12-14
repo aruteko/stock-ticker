@@ -14,6 +14,8 @@ pub enum Mode {
     Mixed,
     /// The day's biggest gainers and losers on the Tokyo exchange.
     Movers,
+    /// NHK's main headlines.
+    News,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -97,6 +99,7 @@ impl Settings {
         settings.mode = match value["mode"].as_str() {
             Some("mixed") => Mode::Mixed,
             Some("movers") => Mode::Movers,
+            Some("news") => Mode::News,
             _ => Mode::Japan,
         };
         settings.speed = match value["speed"].as_str() {
@@ -125,7 +128,7 @@ impl Settings {
             fs::create_dir_all(folder)?;
         }
         let value = json!({
-            "mode": match self.mode { Mode::Japan => "japan", Mode::Mixed => "mixed", Mode::Movers => "movers" },
+            "mode": match self.mode { Mode::Japan => "japan", Mode::Mixed => "mixed", Mode::Movers => "movers", Mode::News => "news" },
             "speed": match self.speed { Speed::Slow => "slow", Speed::Normal => "normal", Speed::Fast => "fast" },
             "fade": self.fade,
             "transparent": self.transparent,

@@ -4,6 +4,7 @@ use std::time::Duration;
 
 use serde_json::{json, Value};
 
+use crate::news;
 use crate::settings::{Mode, Settings};
 
 /// How many gainers, and how many losers, the movers mode shows.
@@ -172,6 +173,7 @@ pub fn fetch(settings: &Settings) -> Result<Vec<Entry>, Failure> {
             entries.extend(movers("asc")?);
             entries
         }
+        Mode::News => news::fetch()?,
     };
     if entries.is_empty() {
         entries.push(Entry::notice("銘柄が登録されていません"));

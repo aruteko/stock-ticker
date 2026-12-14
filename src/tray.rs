@@ -68,6 +68,7 @@ pub fn menu(host: HWND, s: &Settings) -> Option<Choice> {
             (w!("日本株（登録した銘柄）"), Mode::Japan),
             (w!("日本株＋指数・米国株・為替"), Mode::Mixed),
             (w!("値上がり・値下がり上位"), Mode::Movers),
+            (w!("ニュース（NHK主要ニュース）"), Mode::News),
         ] {
             item(menu, c, label, s.mode == mode, Choice::Mode(mode));
         }
