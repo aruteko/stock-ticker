@@ -151,8 +151,12 @@ fn tick(app: &mut App) {
 
     let target = rect.filter(|_| app.strip.is_some() && !fullscreen_active());
     let Some(mut r) = target else {
-        if app.visible {
-            eprintln!("hidden");
+        // Ask the window itself, not only our own note: something else (the taskbar, for
+        // one) can show it again while a full-screen window is up, and it must go away again.
+        if app.visible || unsafe { IsWindowVisible(hwnd) }.as_bool() {
+            if app.visible {
+                eprintln!("hidden");
+            }
             unsafe {
                 let _ = ShowWindow(hwnd, SW_HIDE);
             }
